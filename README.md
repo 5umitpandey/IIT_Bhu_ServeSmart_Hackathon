@@ -1,10 +1,5 @@
 # Report: High-Resolution Military Object Detection
 
-**Team:** ASHSUM &emsp;
-**Members:** Ashirwad Sinha, Sumit Pandey
-
----
-
 ### 1. Executive Summary
 
 This report summarizes our pipeline for detecting military assets in aerial imagery using a **YOLOv8-Medium** model trained at **1024px** for better small-object performance.
@@ -19,7 +14,7 @@ We performed EDA to identify dataset-specific challenges and replace blind train
 ### 2.1 Visual Inspection and Data Sanity
 Random samples with ground-truth boxes confirmed annotation accuracy and coordinate consistency, ruling out labeling errors as a source of model issues.
 
-<img src="sample_visualization.png" width="500 percent" height="18 percent">
+<img src="\images\sample_visualization.png">
 
 *Figure 1: **Visual sample** of training data with ground truth bounding boxes overlaid. The density and scale of the targets.*
 
@@ -28,7 +23,7 @@ Random samples with ground-truth boxes confirmed annotation accuracy and coordin
 Statistical audit showed severe class imbalance across the 12 classes. `Military Tank` and `Soldier` appeared frequently, rare classes like `Civilian` (ID 5), `Civilian Vehicle` (ID 7), and `Trench` (ID 9) occurred in under **0.1%** of the training set.
 
 
-<img src="class_distribution.png" width="580 percent" height="90 percent">
+<img src="\images\class_distribution.png">
 
 *Figure 2: Imbalance **Class distribution**. Rare classes (Civilian, Trench) are nearly invisible compared to dominant classes.*
 
@@ -76,8 +71,8 @@ This was our primary track using YOLOv8-Medium at 1024px.
 
 <table class="no-border">
 <tr>
-<td><img src="images/Run_HighRes_Leg4_BoxPR_curve.png" width="545 percent" height="170 percent"></td>
-<td><img src="images/Run_HighRes_Leg4_Confusion_Matrix_Normalized.png" width="545 percent" height="170 percent"></td>
+<td><img src="\images\Run_HighRes_Leg4_BoxPR_curve.png"></td>
+<td><img src="\images\Run_HighRes_Leg4_Confusion_Matrix_Normalized.png"></td>
 </tr>
 </table>
 
@@ -89,7 +84,7 @@ This was our primary track using YOLOv8-Medium at 1024px.
 * **Strategy:** We added a structured Cool Down phase: Mosaic for the first 12 epochs, then disabled it (`close_mosaic=6`) to refine performance on clean data.
 * **Result:** This produced our best score, achieving **0.715 mAP@50**, with stronger precision on small objects.
 
-<img src="Run_HighRes_Leg4_Results.png" width="430 percent" height="210 percent">
+<img src="\images\Run_HighRes_Leg4_Results.png">
 
 *Figure 5: Epoch-wise training, loss components, performance metrics & validation trends for **YOLOv8-Medium**.*
 
@@ -107,7 +102,7 @@ We ran a parallel track using the larger YOLOv8-Large architecture to see if inc
 * **Constraint:** Due to the T4 GPU memory limit, we were forced to use **Batch Size = 4**.
 * **Outcome:** The Large model was unstable with the small batch size and trained about 3x slower than Medium, failing to exceed Medium’s mAP within the allowed time.
 
-<img src="Run_Large_Leg4_Results.png" width="430 percent" height="210 percent">
+<img src="\images\Run_Large_Leg4_Results.png">
 
 *Figure 6: Results for the **YOLOv8-Large Model** (Leg 4). Convergence was slower and more volatile compared to the Medium model.*
 
@@ -144,8 +139,8 @@ Since training used a contiguous ID set (0–8), we apply **Reverse Mapping Prot
 
 <table class="no-border">
 <tr>
-<td><img src="images/Run_HighRes_Leg5_val_batch1_labels.jpg" width="545 percent" height="170 percent"></td>
-<td><img src="images/Run_HighRes_Leg5_val_batch1_pred.jpg" width="545 percent" height="170 percent"></td>
+<td><img src="\images\Run_HighRes_Leg5_val_batch1_labels.jpg" ></td>
+<td><img src="\images\Run_HighRes_Leg5_val_batch1_pred.jpg" ></td>
 </tr>
 </table>
 
@@ -178,3 +173,32 @@ Our best configuration, `Run_HighRes_Leg4`, achieved **0.715 mAP** and passed al
 - **Dataset**: [https://drive.google.com/drive/folders/1A7Y0gYTBBnqpmSyQ7PhZs4E17w3C6okF](https://drive.google.com/drive/folders/1A7Y0gYTBBnqpmSyQ7PhZs4E17w3C6okF)
 
 - **Best Model (`Run_HighRes_Leg4`)**: [https://drive.google.com/file/d/1P-QrNqfgU2wbKax3W5P3T_NEb73z6vij/view?usp=drive_link](https://drive.google.com/file/d/1P-QrNqfgU2wbKax3W5P3T_NEb73z6vij/view?usp=drive_link)
+
+This project was built as a hackathon submission with a strong focus on real world business decision making using data.
+
+
+---
+
+<div align="center">
+
+# Team
+
+**Team Name**: ASHSUM
+<br>
+**Team Members**:
+
+<table>
+  <tr>
+    <td align="center">
+      <img src="https://github.com/ashir1s.png" width="150px;" alt="Ashirwad Sinha"/><br/>
+      <a href="https://github.com/ashir1s">Ashiwad Sinha</a>
+    </td>
+    <td align="center">
+      <img src="https://github.com/5umitpandey.png" width="150px;" alt="Sumit Pandey"/><br/>
+      <a href="https://github.com/5umitpandey">Sumit Pandey</a>
+    </td>
+  </tr>
+</table>
+
+</div>
+
